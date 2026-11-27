@@ -1,21 +1,21 @@
 pipeline {
-    agent { 'any' }
+    agent any
 
         stages {
  
-            stage ('test') {
+            stage ('Primera Fase: Ejecutar tests') {
                 steps {
                     sh "mvn clean compile test"
                 }
             }
 
-            stage ('Build application') {
+            stage ('Segunda Fase: Compilación de la aplicación') {
                 steps {
                     sh "mvn -f pom.xml clean install -Dmaven.test.skip=true"   
                 }
             }
   
-            stage ('Create docker image') {
+            stage ('Tercera Fase: CrearCreate docker image') {
                 steps {
                  echo "creando docker"
                 }
